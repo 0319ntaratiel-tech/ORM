@@ -35,16 +35,17 @@ public class Main {
         Roles rol = new Roles("Organizador");
         rolDao.guardarRol(rol);
 
-        //CREAMOS NOTICIAS Y LAS GUARDAMOS
-        NoticiaDao noticiaDao = new NoticiaDao();
-        Noticias noticia = new Noticias("Titulo", "Texto", (byte) 127);
-        noticiaDao.guardarNoticia(noticia);
-
         //CREAMOS CATEGORIAS Y LAS GUARDAMOS
         CategoriaDao categoriaDao= new CategoriaDao();
         Categorias categoria = new Categorias("Primera");
         categoriaDao.guardarCategoria(categoria);
 
+        //CREAMOS NOTICIAS Y LAS GUARDAMOS
+        NoticiaDao noticiaDao = new NoticiaDao();
+        Noticias noticia = new Noticias("Titulo", "Texto", (byte) 127);
+        noticiaDao.guardarNoticia(noticia);
+
+        
 
 
         
