@@ -1,6 +1,7 @@
 package com.act1.entitys;
 
-import java.sql.Date;
+import java.util.Date;
+import java.util.Objects;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -34,7 +35,7 @@ public class Usuario {
 
     @ManyToOne 
     @JoinColumn (name = "id_permiso")
-    private Permisos idPermiso;
+    private Permisos permisos;
 
     @Column (name = "est_adm")
     private Boolean estudianteOadmi;
@@ -91,13 +92,6 @@ public class Usuario {
         this.fechaNacimiento = fechaNacimiento;
     }
 
-    public Permisos getIdPermiso() {
-        return idPermiso;
-    }
-
-    public void setIdPermiso(Permisos idPermiso) {
-        this.idPermiso = idPermiso;
-    }
 
     public Boolean getEstudianteOadmi() {
         return estudianteOadmi;
@@ -107,12 +101,30 @@ public class Usuario {
         this.estudianteOadmi = estudianteOadmi;
     }
 
+    
+
+    public Permisos getPermisos() {
+        return permisos;
+    }
+
+    public void setPermisos(Permisos permisos) {
+        this.permisos = permisos;
+    }
+
     @Override
     public String toString() {
         // TODO Auto-generated method stub
         return super.toString();
     }
 
+    
+
+    public void assignPermiso(Permisos permiso) {
+        if (this.permisos != null)
+            throw new IllegalStateException("Permiso ya asignada");
+        this.permisos = Objects.requireNonNull(permiso);
+        permiso.addUsuario(this);
+    }
     
     
 

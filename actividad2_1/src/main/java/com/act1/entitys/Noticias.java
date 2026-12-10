@@ -20,8 +20,8 @@ public class Noticias {
     private int idNoticia;
 
     @ManyToOne (fetch = FetchType.LAZY)
-    @JoinColumn (name = "id_categoria")
-    private Categorias idCategoria;
+    @JoinColumn (name = "id_categoria", nullable = false)
+    private Categorias categorias;
 
     @Column (name = "titulo")
     private String titulo;
@@ -49,13 +49,7 @@ public class Noticias {
         this.idNoticia = idNoticia;
     }
 
-    public Categorias getIdCategoria() {
-        return idCategoria;
-    }
-
-    public void setIdCategoria(Categorias idCategoria) {
-        this.idCategoria = idCategoria;
-    }
+    
 
     public String getTitulo() {
         return titulo;
@@ -81,11 +75,21 @@ public class Noticias {
         this.imagen = imagen;
     }
 
+    public Categorias getCategorias() {
+        return categorias;
+    }
+
+    public void setCategorias(Categorias categorias) {
+        this.categorias = categorias;
+    }
+
     @Override
     public String toString() {
         // TODO Auto-generated method stub
         return super.toString();
     }
+
+    
 
     
 
